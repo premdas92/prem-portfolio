@@ -2,7 +2,7 @@
 
 Personal engineering portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **shadcn/ui (Base UI)**, and **Framer Motion**.
 
-🔗 **Live Site:** [Add your Vercel URL once deployed]
+🔗 **Live Site:** https://premk-portfolio.vercel.app/
 
 ## Architectural Highlights
 
