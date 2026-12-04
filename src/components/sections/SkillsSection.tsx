@@ -56,8 +56,8 @@ export function SkillsSection() {
     >
       <NeuReveal>
         <div className="neu-flat rounded-[2rem] p-6 sm:p-10 lg:p-12">
-          {/* Header & Tab Controls */}
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          {/* Header & Full-Width Tab Controls */}
+          <div className="flex flex-col gap-6">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-indigo-700">
                 Technical Capabilities
@@ -66,15 +66,15 @@ export function SkillsSection() {
                 id="skills-heading"
                 className="mt-1 font-jakarta text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
               >
-                Core Stack & Architecture
+                Skills
               </h2>
             </div>
 
-            {/* Accessible Neomorphic Tablist */}
+            {/* Full-Width Accessible Neomorphic Tablist */}
             <div
               role="tablist"
               aria-label="Skill categories"
-              className="neu-pressed inline-flex flex-wrap gap-1.5 rounded-2xl p-1.5"
+              className="neu-pressed grid w-full grid-cols-1 gap-2 rounded-2xl p-2 sm:grid-cols-2 lg:grid-cols-4"
             >
               {SKILL_CATEGORIES.map((category, index) => {
                 const isSelected = category.id === activeTabId;
@@ -93,7 +93,7 @@ export function SkillsSection() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveTabId(category.id)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`relative rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
+                    className={`relative w-full cursor-pointer rounded-xl px-4 py-3 text-center text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
                       isSelected
                         ? "text-indigo-700"
                         : "text-slate-600 hover:text-slate-900"
@@ -118,13 +118,13 @@ export function SkillsSection() {
             </div>
           </div>
 
-          {/* Active Tab Panel */}
+          {/* Active Tab Panel — Dynamic Flowing Skill Pills */}
           <div
             id={`tabpanel-${activeCategory.id}`}
             role="tabpanel"
             aria-labelledby={`tab-${activeCategory.id}`}
             tabIndex={0}
-            className="mt-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 rounded-2xl"
+            className="mt-8 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -133,25 +133,25 @@ export function SkillsSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+                className="flex flex-wrap gap-3.5 sm:gap-4"
               >
                 {activeCategory.skills.map((skill) => (
                   <div
                     key={skill.name}
-                    className="neu-sm flex items-center justify-between gap-3 rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5"
+                    className="neu-sm inline-flex items-center gap-3 rounded-2xl px-4 py-3.5 transition-transform duration-200 hover:-translate-y-0.5"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex items-center gap-2.5">
                       <CheckCircle2
                         className="h-4 w-4 shrink-0 text-indigo-600"
                         aria-hidden="true"
                       />
-                      <span className="truncate text-sm font-semibold text-slate-800">
+                      <span className="text-sm font-semibold text-slate-800">
                         {skill.name}
                       </span>
                     </div>
 
                     <span
-                      className={`shrink-0 rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${getBadgeStyle(
+                      className={`shrink-0 rounded-lg border px-2.5 py-0.5 text-[11px] font-semibold ${getBadgeStyle(
                         skill.level
                       )}`}
                     >
